@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain Hub Pro - منصة تجارة الدومينات الاحترافية</title>
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --primary-dark: #1565c0;
+            --primary-light: #64b5f6;
+            --accent: #00bcd4;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --dark: #212121;
+            --light: #f5f5f5;
+            --gray: #757575;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Cairo', Tahoma, Geneva, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            direction: rtl;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 200px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: var(--accent);
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-signup {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-signup:hover {
+            background: #00acc1;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(30, 136, 229, 0.9) 0%, rgba(0, 188, 212, 0.9) 100%), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="rgba(255,255,255,0.1)" width="1200" height="600"/></svg>');
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 2rem 0;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #00acc1;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid white;
+            padding: 0.8rem 2.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(30, 136, 229, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .feature-desc {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .step {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .step-desc {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(30, 136, 229, 0.2);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .pricing-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-period {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            text-align: right;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-top: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .pricing-feature {
+            margin: 0.8rem 0;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .pricing-feature::before {
+            content: '✓ ';
+            color: var(--success);
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+
+        /* User Types Section */
+        .user-types {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .user-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .user-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(30, 136, 229, 0.15);
+        }
+
+        .user-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .user-benefits {
+            text-align: right;
+            margin-top: 1.5rem;
+        }
+
+        .benefit {
+            margin: 0.8rem 0;
+            padding-right: 1rem;
+            color: var(--gray);
+            border-right: 3px solid var(--primary);
+            padding-right: 1rem;
+        }
+
+        /* Commission Section */
+        .commission {
+            background: white;
+        }
+
+        .commission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .commission-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .commission-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .commission-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .commission-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .commission-diagram {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .diagram-item {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .diagram-arrow {
+            color: var(--primary);
+            font-size: 2rem;
+            margin: 0.5rem 0;
+        }
+
+        /* Security Section */
+        .security {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .security .section-title {
+            color: white;
+        }
+
+        .security .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .security-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .security-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .security-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ Section */
+        .faq {
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .faq-item {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.1);
+        }
+
+        .faq-question {
+            background: var(--light);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            background: white;
+            color: var(--gray);
+            display: none;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+        }
+
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: right;
+        }
+
+        .footer-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin: 0.5rem 0;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+        }
+
+        .user-type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .type-btn {
+            padding: 1rem 0.5rem;
+            border: 2px solid var(--border);
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .type-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .modal-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .modal-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 136, 229, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .commission-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .auth-buttons {
+                width: 100%;
+            }
+
+            .btn-login, .btn-signup {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-img">
+                    <span>🌐</span>
+                </div>
+                <div class="logo-text">Domain Hub Pro</div>
+            </div>
+            <nav class="nav-links">
+                <a href="#features">المميزات</a>
+                <a href="#how">كيفية العمل</a>
+                <a href="#pricing">الأسعار</a>
+                <a href="#user-types">أنواع المستخدمين</a>
+                <a href="#faq">الأسئلة</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="openModal('loginModal')">دخول</button>
+                <button class="btn-signup" onclick="openModal('signupModal')">اشترك الآن</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🚀 منصة تجارة الدومينات الاحترافية</h1>
+            <p>المنصة الأولى عربياً لبيع وشراء وتسويق الدومينات المميزة مع نظام عمولات ذكي وآمن</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">دومين متاح</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">2,500+</div>
+                    <div class="stat-label">بائع نشط</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1,200+</div>
+                    <div class="stat-label">عملية بيع شهرياً</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$2.5M+</div>
+                    <div class="stat-label">قيمة المعاملات</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <button class="btn-primary" onclick="scrollTo('features')">اكتشف الميزات</button>
+                <button class="btn-secondary" onclick="openModal('signupModal')">ابدأ الآن مجاناً</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">✨ المميزات الرئيسية</h2>
+            <p class="section-subtitle">منصة شاملة توفر كل ما تحتاجه لتحقيق أقصى استفادة من استثمارك في الدومينات</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">بحث متقدم</div>
+                    <div class="feature-desc">محرك بحث قوي مع فلترة متقدمة حسب الفئة والسعر والطول والقيمة</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">نظام عرض الأسعار</div>
+                    <div class="feature-desc">نظام آمن وموثوق لتقديم العروض والمفاوضات بين البائعين والمشترين</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">لوحات تحكم متقدمة</div>
+                    <div class="feature-desc">لوحات منفصلة لكل نوع مستخدم مع إحصائيات وتقارير تفصيلية</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <div class="feature-title">نظام الشراكة الترويجية</div>
+                    <div class="feature-desc">احصل على عمولات من كل عملية بيع عبر رابط الإحالة الخاص بك</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">أمان عالي</div>
+                    <div class="feature-desc">نظام حماية متقدم مع وساطة آمنة لجميع المعاملات المالية</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">تحويل فوري</div>
+                    <div class="feature-desc">نقل الدومينات والأموال بشكل فوري وآمن عند إكمال العملية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how">
+        <div class="container">
+            <h2 class="section-title">🎯 كيفية العمل</h2>
+            <p class="section-subtitle">ثلاث خطوات بسيطة لبدء رحلتك في تجارة الدومينات</p>
+
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">إنشاء الحساب</div>
+                    <div class="step-desc">اختر نوع حسابك (بائع/مشتري/مسوق) وأكمل بيانات التسجيل البسيطة</div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">إضافة أو البحث</div>
+                    <div class="step-desc">بائعوا أضيفوا دوميناتكم أو مشترين ابحثوا عن الدومينات المطلوبة</div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">إكمال الصفقة</div>
+                    <div class="step-desc">وافقوا على السعر وأكملوا التحويل الآمن مع الحصول على العمولات</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Types -->
+    <section class="user-types" id="user-types">
+        <div class="container">
+            <h2 class="section-title">👥 أنواع المستخدمين</h2>
+            <p class="section-subtitle">نموذج عمل ثلاثي يوفر فرص دخل لجميع الفئات</p>
+
+            <div class="user-types-grid">
+                <div class="user-card">
+                    <div class="user-icon">🏪</div>
+                    <div class="user-title">البائعون</div>
+                    <div>عرض دوميناتك وإدارة عروض المشترين والحصول على أرباح فورية</div>
+                    <div class="user-benefits">
+                        <div class="benefit">إدارة سهلة للدومينات</div>
+                        <div class="benefit">عرض آمن للأسعار</div>
+                        <div class="benefit">تحويل فوري للأموال</div>
+                        <div class="benefit">إحصائيات مفصلة</div>
+                    </div>
+                </div>
+
+                <div class="user-card">
+                    <div class="user-icon">🛒</div>
+                    <div class="user-title">المشترون</div>
+                    <div>ابحث عن أفضل الدومينات وقدم عروضك بشكل آمن وموثوق</div>
+                    <div class="user-benefits">
+                        <div class="benefit">بحث متقدم وذكي</div>
+                        <div class="benefit">عروض آمنة وموثوقة</div>
+                        <div class="benefit">حماية كاملة للمشترين</div>
+                        <div class="benefit">تتبع جميع عملياتك</div>
+                    </div>
+                </div>
+
+                <div class="user-card">
+                    <div class="user-icon">📢</div>
+                    <div class="user-title">المسوقون</div>
+                    <div>روج للمنصة واحصل على عمولات من كل عملية بيع ناجحة</div>
+                    <div class="user-benefits">
+                        <div class="benefit">5% عمولة من كل بيع</div>
+                        <div class="benefit">رابط إحالة فريد</div>
+                        <div class="benefit">تتبع النقرات والتحويلات</div>
+                        <div class="benefit">سحب الأرباح فوراً</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commission Structure -->
+    <section class="commission" id="commission">
+        <div class="container">
+            <h2 class="section-title">💸 هيكل العمولات الشفاف</h2>
+            <p class="section-subtitle">نظام عمولات عادل وشفاف لجميع أطراف المعاملة</p>
+
+            <div class="commission-content">
+                <div>
+                    <table class="commission-table">
+                        <thead>
+                            <tr>
+                                <th>المستفيد</th>
+                                <th>النسبة</th>
+                                <th>الوصف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>البائع</td>
+                                <td><strong>85%</strong></td>
+                                <td>يحصل على 85% من سعر البيع</td>
+                            </tr>
+                            <tr>
+                                <td>المسوق (إن وجد)</td>
+                                <td><strong>5%</strong></td>
+                                <td>عمولة الترويج والإحالة</td>
+                            </tr>
+                            <tr>
+                                <td>المنصة</td>
+                                <td><strong>10%</strong></td>
+                                <td>رسوم الخدمة والصيانة</td>
+                            </tr>
+                            <tr>
+                                <td><strong>الإجمالي</strong></td>
+                                <td><strong>100%</strong></td>
+                                <td><strong>سعر البيع الكامل</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="commission-diagram">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 1rem;">مثال تطبيقي:</div>
+                    <div class="diagram-item">💰 الدومين يباع بـ 1000$</div>
+                    <div class="diagram-arrow">↓</div>
+                    <div class="diagram-item">🏪 البائع يحصل على 850$</div>
+                    <div class="diagram-arrow">↓</div>
+                    <div class="diagram-item">📢 المسوق يحصل على 50$</div>
+                    <div class="diagram-arrow">↓</div>
+                    <div class="diagram-item">🏢 المنصة تحصل على 100$</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="security">
+        <div class="container">
+            <h2 class="section-title">🔐 الأمان والحماية</h2>
+            <p class="section-subtitle">أعلى معايير الأمان والحماية لضمان سلامة جميع المعاملات</p>
+
+            <div class="security-features">
+                <div class="security-item">
+                    <div class="security-icon">🔒</div>
+                    <div style="font-weight: 700;">تشفير SSL عالي</div>
+                    <div style="opacity: 0.9; margin-top: 0.5rem;">جميع البيانات مشفرة وآمنة</div>
+                </div>
+
+                <div class="security-item">
+                    <div class="security-icon">⚖️</div>
+                    <div style="font-weight: 700;">وساطة آمنة</div>
+                    <div style="opacity: 0.9; margin-top: 0.5rem;">ضمان المنصة لجميع المعاملات</div>
+                </div>
+
+                <div class="security-item">
+                    <div class="security-icon">✅</div>
+                    <div style="font-weight: 700;">تحقق من الهوية</div>
+                    <div style="opacity: 0.9; margin-top: 0.5rem;">معايير KYC صارمة</div>
+                </div>
+
+                <div class="security-item">
+                    <div class="security-icon">📝</div>
+                    <div style="font-weight: 700;">عقود رسمية</div>
+                    <div style="opacity: 0.9; margin-top: 0.5rem;">توثيق قانوني لكل عملية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">💳 خيارات الاشتراك</h2>
+            <p class="section-subtitle">اختر الخطة المناسبة لاحتياجاتك</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">الحساب الأساسي</div>
+                    <div class="pricing-price">مجاني</div>
+                    <div class="pricing-period">للأبد</div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">إضافة 5 دومينات</div>
+                        <div class="pricing-feature">بحث محدود</div>
+                        <div class="pricing-feature">لوحة تحكم بسيطة</div>
+                    </div>
+                    <button class="btn-secondary" onclick="openModal('signupModal')">ابدأ الآن</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">الأكثر طلباً</div>
+                    <div class="pricing-name">الحساب الاحترافي</div>
+                    <div class="pricing-price">$9.99</div>
+                    <div class="pricing-period">شهرياً</div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">إضافة 50 دومين</div>
+                        <div class="pricing-feature">بحث متقدم</div>
+                        <div class="pricing-feature">لوحة تحكم متقدمة</div>
+                        <div class="pricing-feature">إحصائيات مفصلة</div>
+                        <div class="pricing-feature">دعم أولوية</div>
+                    </div>
+                    <button class="btn-primary" onclick="openModal('signupModal')">اشترك الآن</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-name">الحساب المؤسسي</div>
+                    <div class="pricing-price">$49.99</div>
+                    <div class="pricing-period">شهرياً</div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">إضافة عدد غير محدود</div>
+                        <div class="pricing-feature">API مخصص</div>
+                        <div class="pricing-feature">تقارير مخصصة</div>
+                        <div class="pricing-feature">دعم 24/7 VIP</div>
+                        <div class="pricing-feature">تحليلات متقدمة</div>
+                    </div>
+                    <button class="btn-secondary" onclick="openModal('signupModal')">تواصل معنا</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">❓ الأسئلة الشائعة</h2>
+            <p class="section-subtitle">إجابات شاملة على جميع أسئلتك</p>
+
+            <div class="faq-container">
+                <div class="faq-item active" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>كيف أبدأ في بيع الدومينات؟</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        بكل بساطة: 1) أنشئ حساب بائع 2) أضف دوميناتك مع الأسعار 3) انتظر العروض 4) قبل العروض التي تناسبك. نحن نتولى بقية الإجراءات الأمنية والقانونية.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>كم رسوم المنصة؟</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        رسوم المنصة 10% من قيمة البيع فقط عند اكتمال الصفقة. لا توجد رسوم إضافية أو مخفية. هذا يشمل جميع الخدمات الأمنية والوساطة والدعم.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>كم من الوقت يستغرق نقل الدومين؟</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        بعد قبول العرض مباشرة، نبدأ عملية النقل التي تستغرق عادة 24 ساعة كحد أقصى. تحصل على رابط النقل الآمن وإشعارات فورية بكل خطوة.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>هل يمكنني سحب أرباحي في أي وقت؟</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        نعم! يمكنك سحب أرباحك في أي وقت مباشرة من لوحة التحكم. نوفر طرق سحب متعددة: تحويل بنكي، محافظ رقمية، وتحويل دولي.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>كيف أحقق عمولات كمسوق؟</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        احصل على رابط إحالة فريد، شارکه مع شبكتك على وسائل التواصل والبريد الإلكتروني. كلما تم بيع دومين عبر رابطك، تحصل على 5% عمولة تلقائياً.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>هل منصتكم آمنة للمعاملات المالية؟</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        تماماً! نستخدم تشفير عالي المستوى (SSL 256-bit)، وساطة آمنة (Escrow)، والتحقق من الهوية (KYC)، وعقود رسمية. جميع بيانات العملاء محمية بأعلى معايير الأمان الدولية.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section>
+        <div class="container">
+            <div class="cta">
+                <h2>🎉 هل أنت مستعد لبدء رحلتك؟</h2>
+                <p>انضم إلى آلاف البائعين والمشترين الناجحين واحقق أرباحك اليوم</p>
+                <button class="btn-primary" onclick="openModal('signupModal')" style="font-size: 1.1rem; padding: 1.2rem 2.5rem;">اشترك مجاناً الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن المنصة</h3>
+                <ul>
+                    <li><a href="#about">حول Domain Hub Pro</a></li>
+                    <li><a href="#blog">المدونة</a></li>
+                    <li><a href="#careers">الوظائف</a></li>
+                    <li><a href="#press">الصحافة</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>الخدمات</h3>
+                <ul>
+                    <li><a href="#browse">تصفح الدومينات</a></li>
+                    <li><a href="#sell">بيع الدومينات</a></li>
+                    <li><a href="#affiliate">برنامج الإحالة</a></li>
+                    <li><a href="#api">API للمطورين</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>الدعم</h3>
+                <ul>
+                    <li><a href="#help">مركز المساعدة</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                    <li><a href="#status">حالة الخدمة</a></li>
+                    <li><a href="#security">الأمان</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>القانوني</h3>
+                <ul>
+                    <li><a href="#terms">شروط الخدمة</a></li>
+                    <li><a href="#privacy">سياسة الخصوصية</a></li>
+                    <li><a href="#cookies">سياسة الكوكيز</a></li>
+                    <li><a href="#disputes">حل النزاعات</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Domain Hub Pro. جميع الحقوق محفوظة. | صُنع مع ❤️ للمتاجرين العرب</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <div class="modal-title">دخول</div>
+            <div class="form-group">
+                <label>البريد الإلكتروني:</label>
+                <input type="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور:</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="modal-submit">دخول الآن</button>
+            <p style="text-align: center; margin-top: 1rem; color: var(--gray);">
+                ليس لديك حساب؟ 
+                <a href="#" onclick="closeModal('loginModal'); openModal('signupModal')" style="color: var(--primary); font-weight: 700;">اشترك هنا</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('signupModal')">&times;</button>
+            <div class="modal-title">إنشاء حساب جديد</div>
+            
+            <div class="form-group">
+                <label>اختر نوع حسابك:</label>
+                <div class="user-type-selector">
+                    <button class="type-btn" onclick="selectUserType(this, 'seller')">🏪 بائع</button>
+                    <button class="type-btn" onclick="selectUserType(this, 'buyer')">🛒 مشتري</button>
+                    <button class="type-btn" onclick="selectUserType(this, 'marketer')">📢 مسوق</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>الاسم الكامل:</label>
+                <input type="text" placeholder="أحمد محمد">
+            </div>
+
+            <div class="form-group">
+                <label>البريد الإلكتروني:</label>
+                <input type="email" placeholder="your@email.com">
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور:</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" style="width: auto; margin-left: 0.5rem;">
+                    أوافق على شروط الخدمة والسياسات
+                </label>
+            </div>
+
+            <button class="modal-submit">إنشاء الحساب</button>
+            <p style="text-align: center; margin-top: 1rem; color: var(--gray);">
+                هل لديك حساب بالفعل؟ 
+                <a href="#" onclick="closeModal('signupModal'); openModal('loginModal')" style="color: var(--primary); font-weight: 700;">دخول هنا</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleFAQ(element) {
+            element.classList.toggle('active');
+        }
+
+        function selectUserType(btn, type) {
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        function scrollTo(section) {
+            document.getElementById(section).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
